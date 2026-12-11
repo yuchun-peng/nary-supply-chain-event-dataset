@@ -2,6 +2,28 @@
 
 This repository accompanies the paper "A Curated N-ary Supply Chain Event Dataset: Preliminary Studies on LLM-assisted Extraction Framework", accepted at the KGBigdata 2026 Workshop, held in conjunction with IEEE BigData 2026.
 
+## Dataset Validation Update (December 11, 2026)
+
+**In response to the reviewers' comments, supplementary dataset validation has been conducted, and an interim revised version of the dataset has been prepared. The remaining review is expected to be completed by December 31, 2026.**
+
+A supplementary double-annotation study was conducted on 30 source passages, covering 250 originally annotated events and 247 events extracted by a second annotator.
+
+The preliminary annotation agreement results are presented below:
+
+| Evaluation Metric | Yes | Partial | No |
+| --- | ---: | ---: | ---: |
+| Event Match | 61.90% | — | 38.10% |
+| Category Agreement | 73.03% | — | 26.97% |
+| Triple Agreement | 64.47% | 34.21% | 1.32% |
+| Qualifier Agreement | 35.53% | 21.05% | 43.42% |
+| Entity Type Agreement | 56.58% | 36.84% | 6.58% |
+
+Event Match was evaluated across 273 event comparison groups, while the remaining metrics were calculated based on 152 one-to-one matched events.
+
+Based on the comparison of the two annotations and the corresponding source passages, 14 existing events were revised and 14 additional events were incorporated into the dataset, bringing the total number of annotated events from 18,362 to 18,376.
+
+These preliminary results reflect annotation consistency before adjudication within the selected subset, rather than the accuracy of the entire dataset. Further review of the remaining discrepancies is ongoing.
+
 ## Overview
 
 We present a curated N-ary supply chain event dataset derived from fiscal-year 2024 SEC Form 10-K filings of 34 companies in the automotive and technology ecosystem. The annotations are based on Item 1 (*Business*) and Item 1A (*Risk Factors*).
@@ -13,23 +35,23 @@ Each event is represented by an event category, a typed subject–relation–obj
 | Statistic | Value |
 | --- | ---: |
 | SEC Form 10-K filings | 34 |
-| Annotated events | 18,362 |
+| Annotated events (original version) | 18,362 |
+| Annotated events (revised version) | 18,376 |
 | Event categories | 31 (30 named categories and `Other`) |
 | Entity types | 15 (14 named types and `OTHER`) |
-| Distinct entity names | 19,330 |
 
 ## Dataset and Annotation Schema
 
 | File | Description |
 | --- | --- |
-| [`data/processed/all_nary.json`](data/processed/all_nary.json) | Complete dataset containing 18,362 annotated events across 31 event categories. |
+| [`data/processed/all_nary.json`](data/processed/all_nary.json) | Revised dataset containing 18,376 annotated events across 31 event categories. |
 | [`schemas/annotation_schema.md`](schemas/annotation_schema.md) | Definitions of the 31 event categories and 15 entity types, including examples and possible relation expressions. |
 
 The dataset is distributed as a JSON array, with one annotated event per element. Relations listed in the annotation schema are illustrative rather than an exhaustive set of permitted expressions.
 
 ### Annotation Format
 
-Each event includes six core fields and may contain additional qualifier attributes.
+Each event is represented using six core fields and may contain additional qualifier attributes.
 
 | Field | Description |
 | --- | --- |
