@@ -4,7 +4,7 @@ This repository accompanies the paper "A Curated N-ary Supply Chain Event Datase
 
 ## Dataset Validation Update (December 11, 2026)
 
-**In response to the reviewers' comments, supplementary dataset validation has been conducted, and an interim revised version of the dataset has been prepared. The remaining review is expected to be completed by December 31, 2026.**
+**In response to the reviewers' comments, supplementary dataset validation has been conducted, and an interim revised version of the dataset has been released. The remaining review is expected to be completed by December 31, 2026.**
 
 A supplementary double-annotation study was conducted on 30 source passages, covering 250 originally annotated events and 247 events extracted by a second annotator.
 
@@ -18,9 +18,11 @@ The preliminary annotation agreement results are presented below:
 | Qualifier Agreement | 35.53% | 21.05% | 43.42% |
 | Entity Type Agreement | 56.58% | 36.84% | 6.58% |
 
-Event Match was evaluated across 273 event comparison groups, while the remaining metrics were calculated based on 152 one-to-one matched events.
+Event Match was evaluated across 273 event comparison groups, including 152 one-to-one matches and 17 matched groups with differences in annotation granularity. The remaining four metrics were calculated based on the 152 one-to-one matched events.
 
 Based on the comparison of the two annotations and the corresponding source passages, 14 existing events were revised and 14 additional events were incorporated into the dataset, bringing the total number of annotated events from 18,362 to 18,376.
+
+The interim revised dataset is available in [`data/processed/all_nary_revised.json`](data/processed/all_nary_revised.json). The original dataset reported in the accompanying paper is retained in [`data/processed/all_nary.json`](data/processed/all_nary.json) for reproducibility.
 
 These preliminary results reflect annotation consistency before adjudication within the selected subset, rather than the accuracy of the entire dataset. Further review of the remaining discrepancies is ongoing.
 
@@ -36,7 +38,7 @@ Each event is represented by an event category, a typed subject–relation–obj
 | --- | ---: |
 | SEC Form 10-K filings | 34 |
 | Annotated events (original version) | 18,362 |
-| Annotated events (revised version) | 18,376 |
+| Annotated events (interim revised version) | 18,376 |
 | Event categories | 31 (30 named categories and `Other`) |
 | Entity types | 15 (14 named types and `OTHER`) |
 
@@ -44,10 +46,11 @@ Each event is represented by an event category, a typed subject–relation–obj
 
 | File | Description |
 | --- | --- |
-| [`data/processed/all_nary.json`](data/processed/all_nary.json) | Revised dataset containing 18,376 annotated events across 31 event categories. |
+| [`data/processed/all_nary.json`](data/processed/all_nary.json) | Original dataset containing 18,362 annotated events, as reported in the accompanying paper. |
+| [`data/processed/all_nary_revised.json`](data/processed/all_nary_revised.json) | Interim revised dataset containing 18,376 annotated events following supplementary double-annotation review. |
 | [`schemas/annotation_schema.md`](schemas/annotation_schema.md) | Definitions of the 31 event categories and 15 entity types, including examples and possible relation expressions. |
 
-The dataset is distributed as a JSON array, with one annotated event per element. Relations listed in the annotation schema are illustrative rather than an exhaustive set of permitted expressions.
+Both dataset versions are distributed as JSON arrays, with one annotated event per element. Relations listed in the annotation schema are illustrative rather than an exhaustive set of permitted expressions.
 
 ### Annotation Format
 
@@ -79,15 +82,19 @@ The following example illustrates the JSON representation; it is not a verbatim 
 
 ### Loading the Dataset
 
+To load the interim revised dataset:
+
 ```python
 import json
 
-with open("data/processed/all_nary.json", "r", encoding="utf-8") as f:
+with open("data/processed/all_nary_revised.json", "r", encoding="utf-8") as f:
     events = json.load(f)
 
 print(f"Number of events: {len(events):,}")
 print(events[0])
 ```
+
+To access the original dataset reported in the paper, replace the file path with `data/processed/all_nary.json`.
 
 ## Extraction Framework
 
@@ -118,7 +125,7 @@ ollama pull llama3:8b
 
 ### Experimental Runner
 
-[`main.py`](main.py) is the five-seed runner used in Experiment 1 (seeds 41–45). Each run requires 50 passage-level inputs in a corresponding `data/experiments/exp1_dataset_seed*.json` file. These evaluation inputs are separate from the full annotation corpus; `data/processed/all_nary.json` is not a direct input to this runner.
+[`main.py`](main.py) is the five-seed runner used in Experiment 1 (seeds 41–45). Each run requires 50 passage-level inputs in a corresponding `data/experiments/exp1_dataset_seed*.json` file. These evaluation inputs are separate from the full annotation corpus; neither `data/processed/all_nary.json` nor `data/processed/all_nary_revised.json` is a direct input to this runner.
 
 ## Repository Structure
 
@@ -129,7 +136,8 @@ ollama pull llama3:8b
 ├── requirements.txt
 ├── data/
 │   └── processed/
-│       └── all_nary.json
+│       ├── all_nary.json
+│       └── all_nary_revised.json
 ├── schemas/
 │   ├── annotation_schema.md
 │   ├── core_rules.txt
