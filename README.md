@@ -159,9 +159,3 @@ ollama pull llama3:8b
         ├── schemas.py
         └── utils.py
 ```
-
-## Citation
-
-If you use the dataset or extraction framework, please cite the accompanying paper:
-
-> *A Curated N-ary Supply Chain Event Dataset: Preliminary Studies on LLM-assisted Extraction Framework.* KGBigdata 2026 Workshop, IEEE BigData 2026.
