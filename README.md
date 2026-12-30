@@ -2,9 +2,15 @@
 
 This repository accompanies the paper "A Curated N-ary Supply Chain Event Dataset: Preliminary Studies on LLM-assisted Extraction Framework", accepted at the KGBigdata 2026 Workshop, held in conjunction with IEEE BigData 2026.
 
+## Citation
+
+If you use this dataset in your research, please cite:
+
+Pei-Yu Hou, Yu-Chun Peng, and Yi-Mo Ho. A Curated N-ary Supply Chain Event Dataset: Preliminary Studies on LLM-assisted Extraction Framework. In Proceedings of the 2026 IEEE International Conference on Big Data (BigData '26).
+
 ## Dataset Validation Update (December 11, 2026)
 
-**In response to the reviewers' comments, supplementary dataset validation has been conducted, and an interim revised version of the dataset has been released. The remaining review is expected to be completed by December 31, 2026.**
+In response to the reviewers' comments, supplementary dataset validation has been conducted, and an interim revised version of the dataset has been released. The remaining review is expected to be completed by January 10, 2027.
 
 A supplementary double-annotation study was conducted on 30 source passages, covering 250 originally annotated events and 247 events extracted by a second annotator.
 
